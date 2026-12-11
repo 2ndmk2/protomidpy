@@ -15,8 +15,6 @@ If you use *protomidpy*, please cite the following paper:
 - [Hiraide et al. 2026](https://arxiv.org/abs/2611.07405) (IM Lup)
 - [Viaux et al. 2026](https://arxiv.org/abs/2612.08397) (WaOph 6)
 
-If your paper uses protomidpy and is missing, please let us know via an issue or pull request.
-
 ## Installation and Usage  
 Please follow the manual [(here)](https://github.com/2ndmk2/protomidpy/blob/main/doc/doc_protomidpy.pdf).
 
