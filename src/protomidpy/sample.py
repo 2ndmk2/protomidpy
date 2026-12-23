@@ -97,6 +97,19 @@ def map_map(r_dist, theta, u_d, v_d, R_out, N, dpix,  d, sigma_d, q_dist_model, 
     return mean_gaussian, H_mat
 
 def compute_resolution_matrix(r_dist, theta, u_d, v_d, R_out, N, dpix,  d, sigma_d, q_dist_model, H_mat_model, cov="cov", nu = -100 ):
+    """ Compute resolution (beam) matrix B = (H^T W H + K^-1)^-1 H^T W H for given parameters
+
+    Without noise, a true profile a is recovered as B@a. B is not symmetric in general.
+
+    Args:
+        theta (ndarray): 1d array for parameters.
+        sigma_d (ndarray): 1d array for diagonal of W, i.e. weights 1/sigma^2 (not sigma or variance)
+        cov (str): Covariance name (e.g. "RBF"). This needs to be specified.
+        Other arguments are the same as those for map_map.
+    Returns:
+        B_resolution (ndarray): 2d array [N, N]. B_resolution[:, k] is the beam function at r_k,
+            i.e. the recovered profile for a unit intensity placed only at r_k.
+    """
     cosi = theta[2]
     pa = theta[3]
     delta_x = theta[4]* ARCSEC_TO_RAD
