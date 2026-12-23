@@ -92,9 +92,9 @@
 \let\apjsupp=\apjs
 \let\applopt=\ao
 
-\title{{\it protomidpy}: Reconstruction of Protoplanetary Disk on Mid-plane in Python  (Version 0.0.0)}
+\title{{\it protomidpy}: Reconstruction of Protoplanetary Disk on Mid-plane in Python  (Version 0.1.0)}
 \author{Masataka Aizawa (\texttt{aizw.masa@gmail.com})}
-\date{Aug 1, 2024}
+\date{Dec 23, 2026}
 
 \begin{document}
 
@@ -109,7 +109,7 @@ p(\bm{a}, \bm{g} , \bm{\theta} |\bm{d})
 \end{eqnarray}
 With the precise determination of these parameters, we can discuss faint signals possibly embedded in proto-planetary disks. Additionally, there is no need to tune hyperparameters, making the inference highly objective. This work can be seen as a natural extension of the previous work by \cite{jennings2020}, which solves for $\bm{a}$ while fixing $(\bm{g} , \bm{\theta})$. Their code (\textit{frank} or frankenstein) is available at \url{https://github.com/discsim/frank}.
 
-The installation and requirements are summarized in Chapter \ref{sec:reuired}. Parameters files, which are prepared in the \texttt{params} folder, are detailed in Chapter \ref{sec:prep_sec}. After setting the parameters, scripts can be run to realize the posterior distribution, as described in Chapter \ref{sec:run_script}.
+The installation and requirements are summarized in Chapter \ref{sec:reuired}. Parameters files, which are prepared in the \texttt{paras} folder, are detailed in Chapter \ref{sec:prep_sec}. After setting the parameters, scripts can be run to realize the posterior distribution, as described in Chapter \ref{sec:run_script}.
 
 The author does not take any responsibility for any problems that the code may cause, so please use it at your own risk. If you have any questions or suggestions, please contact me (aizw.masa@gmail.com).
 %-----------------------------Figure Start---------------------------
@@ -118,7 +118,7 @@ The author does not take any responsibility for any problems that the code may c
 \includegraphics[width=0.48\linewidth]{./fig/recovered_sim_mcmc.pdf}
 \includegraphics[width=0.48\linewidth]{./fig/posterior_sim.pdf}
 \end{center}
-\caption{Example for posterior sampling for all of disc parameters. The figure is taken \protect \cite{aizawa2024} (Fig. 2 in the paper)}
+\caption{Example for posterior sampling for all of disc parameters. The figure is taken from \protect \cite{aizawa2024} (Fig. 2 in the paper)}
 \label{fig:posterior_sim}
 \end{figure*}
 %-----------------------------Figure End------------------------------
@@ -158,7 +158,7 @@ Download test data from \url{https://github.com/2ndmk2/dsharp_averaged_data} for
 
 \section{Config files}
 We have three config files. 
-\subsection{MCMC setting (example: \texttt{params/mcmc\_config.dat}) \label{sec:mcmc_config}}
+\subsection{MCMC setting (example: \texttt{paras/mcmc\_config.dat}) \label{sec:mcmc_config}}
 Parameters for emcee and model
 \begin{itemize}
     \item \textbf{Nrad} (int) \\
@@ -179,10 +179,10 @@ Parameters for emcee and model
     Path to output folder
 \end{itemize}
 
-\subsection{Initialize positions for walkers (example: \texttt{params/AS209\_paradic.dat})  \label{sec:initial_para}}
+\subsection{Initialize positions for walkers (example: \texttt{paras/AS209\_paradic.dat})  \label{sec:initial_para}}
 Parameters determining initial positions for mcmc. They are randomly generated with uniform distribution [value-scatter/2, value+scatter/2].
 
-\subsection{Prior distribution (example: \texttt{params/prior.dat})  \label{sec:prior_config}}
+\subsection{Prior distribution (example: \texttt{paras/prior.dat})  \label{sec:prior_config}}
 Parameters for determining ranges of priors: 
 \begin{itemize}
     \item {\bf Regularization parameter $\log \alpha$}\\
@@ -303,7 +303,7 @@ The name for output file is "./result/***model.npz". The file includes the follo
     \item \textbf{params\_random\_selected} (numpy.array, [n\_sample\_for\_rad, 6]): \\ 
     Randomly selected parameters with size of n\_sample\_for\_rad.
     \item \textbf{flux\_map\_sample} (numpy.array, [200]): \\ 
-    Model intensity $\bm{a}^{\dagger}$  [Jy arcsec$^{-2}$]  taken from posterior assuming Maximum a posteriori estimation (MAP) solution for non-linear parameters $\bm{g}_{\rm MAP}, \bm{\theta}_{\rm MAP}$, which are taken from the result of MCMC. 
+    Model intensity $\bm{a}^{\dagger}$  [Jy arcsec$^{-2}$], given by the mean of the conditional posterior $p(\bm{a}|\bm{d}, \bm{g}_{\rm MAP}, \bm{\theta}_{\rm MAP})$. Because this distribution is Gaussian, the mean is also its maximum. Here, $\bm{g}_{\rm MAP}, \bm{\theta}_{\rm MAP}$ are the maximum a posteriori (MAP) solution for the non-linear parameters, which are taken from the result of MCMC. In previous versions, $\bm{a}^{\dagger}$ was a single random sample drawn from this distribution. 
     \item \textbf{flux\_random\_samples} (numpy.array, [n\_sample\_for\_rad, Nrad]): \\ 
     Randomly selected model intensities [Jy arcsec$^{-2}$] with size of n\_sample\_for\_rad.
     \item \textbf{vis\_model\_undeprojected} (numpy.array, [Nvis]): \\ 
