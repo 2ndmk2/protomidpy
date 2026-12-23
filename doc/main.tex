@@ -318,6 +318,12 @@ The name for output file is "./result/***model.npz". The file includes the follo
     Deprojected data  [Jy] with size of Nvis assuming $(\bm{a}^{\dagger}, \bm{g}_{\rm MAP}, \bm{\theta}_{\rm MAP})$. 
     \item \textbf{data\_weights} (numpy.array, [Nvis]): \\ 
     Weights  [Jy$^{-2}$] for the deprojected data with size of Nvis  assuming $(\bm{a}^{\dagger}, \bm{g}_{\rm MAP}, \bm{\theta}_{\rm MAP})$. 
+    \item \textbf{B\_resolution} (numpy.array, [Nrad, Nrad]): \\ 
+    Resolution (beam) matrix at $(\bm{g}_{\rm MAP}, \bm{\theta}_{\rm MAP})$, computed by \texttt{sample.compute\_resolution\_matrix}:
+    \begin{equation}
+    \bm{B} = \left(\bm{H}^{T} \bm{\Sigma}_{d}^{-1} \bm{H} + \bm{\Sigma}_{a}^{-1}\right)^{-1} \bm{H}^{T} \bm{\Sigma}_{d}^{-1} \bm{H},
+    \end{equation}
+    where $\bm{H}$ is the matrix converting $\bm{a}$ to the visibilities in Eq. (\ref{eq:linear_inclined}), $\bm{\Sigma}_{d}$ is the noise covariance, and $\bm{\Sigma}_{a}$ is the prior covariance of $\bm{a}$. Without noise, a true profile $\bm{a}$ is recovered as $\bm{B}\bm{a}$. The column \texttt{B\_resolution[:, k]} is the beam function at $r_{k}$, i.e., the recovered profile for a unit intensity placed only at $r_{k}$. Note that $\bm{B}$ is not symmetric in general. 
 \end{itemize}
     
 \section{See result (example: \texttt{tests/mcmc\_plotter.ipynb})}
